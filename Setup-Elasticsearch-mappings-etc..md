@@ -69,10 +69,14 @@ _**get /_cluster/health**_ shows the health of our cluster :-)
 
 Elasticsearch is not like SOLR depending on static mappings but for this proof of concept we configured a static mapping (which will change for sure):
 
-_**PUT cdn_zeeland_acc**_
-Creates a mapping (just like a table in a database).
-
 ```
+PUT cdn_zeeland_acc
+{
+  "acknowledged": true,
+  "shards_acknowledged": true,
+  "index": "cdn_zeeland_acc"
+}
+
 PUT cdn_zeeland_acc/_mappings
 {
     "properties" : 

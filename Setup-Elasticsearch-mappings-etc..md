@@ -67,9 +67,74 @@ _**get /_cluster/health**_ shows the health of our cluster :-)
 }
 ```
 
+Elasticsearch is not like SOLR depending on static mappings but for this proof of concept we configured a static mapping (which will change for sure):
+
+_**PUT cdn_zeeland_acc**_
+Creates a mapping (just like a table in a database).
+
+```
+PUT cdn_zeeland_acc/_mappings
+{
+    "properties" : 
+    {
+        "object_id":        {"type": "text"},
+        "mime_type":        {"type": "text"},
+        "filename":         {"type": "text"},
+        "fileextension":    {"type": "text"},
+        "created":          {"type" : "date",
+                             "format" : "date_optional_time||strict_date_optional_time||yyyy-MM-dd'T'HH:mm:ss||yyyy-MM-dd HH:mm:ss||yyyy-MM-dd HH:mm:ss a||yyyy-MM-dd HH:mm:ss||M/dd/yyyy HH:mm:ss a||MM/dd/yyyy HH:mm:ss||MM/dd/yyyy HH:mm:ss a||yyyy-MM-dd||epoch_millis",
+                             "ignore_malformed": true
+                            },
+        "modified":         {"type": "date",
+                             "format" : "date_optional_time||strict_date_optional_time||yyyy-MM-dd'T'HH:mm:ss||yyyy-MM-dd HH:mm:ss||yyyy-MM-dd HH:mm:ss a||yyyy-MM-dd HH:mm:ss||M/dd/yyyy HH:mm:ss a||MM/dd/yyyy HH:mm:ss||MM/dd/yyyy HH:mm:ss a||yyyy-MM-dd||epoch_millis",
+			     "ignore_malformed": true
+                            },
+        "source_created":   {"type": "date",
+                             "format" : "date_optional_time||strict_date_optional_time||yyyy-MM-dd'T'HH:mm:ss||yyyy-MM-dd HH:mm:ss||yyyy-MM-dd HH:mm:ss a||yyyy-MM-dd HH:mm:ss||M/dd/yyyy HH:mm:ss a||MM/dd/yyyy HH:mm:ss||MM/dd/yyyy HH:mm:ss a||yyyy-MM-dd||epoch_millis",
+			     "ignore_malformed": true  
+                            },
+        "source_modified":  {"type": "date",
+                             "format" : "date_optional_time||strict_date_optional_time||yyyy-MM-dd'T'HH:mm:ss||yyyy-MM-dd HH:mm:ss||yyyy-MM-dd HH:mm:ss a||yyyy-MM-dd HH:mm:ss||M/dd/yyyy HH:mm:ss a||MM/dd/yyyy HH:mm:ss||MM/dd/yyyy HH:mm:ss a||yyyy-MM-dd||epoch_millis",
+                             "ignore_malformed": true
+                            },
+        "content":          {"type": "text"},
+        "document_metadata": 
+        {
+          "type": "nested",
+          "properties":
+          {
+             "pages":           {"type": "integer"},
+             "size":            {"type": "integer"},
+             "crc":             {"type": "text"}
+          }
+        },        
+        "metadata": 
+        {
+          "type": "nested",
+          "properties":
+          {
+             "author":            {"type": "text"},
+             "title":             {"type": "text"},
+             "document_type":     {"type": "text"},
+             "zeester_type":      {"type": "text"},
+             "zeester_ref":       {"type": "text"},
+             "retention":         {"type": "integer"},
+             "classification":    {"type": "text"},
+             "publication_date":  {"type": "date",
+                                   "format" : "date_optional_time||strict_date_optional_time||yyyy-MM-dd'T'HH:mm:ss||yyyy-MM-dd HH:mm:ss||yyyy-MM-dd HH:mm:ss a||yyyy-MM-dd HH:mm:ss||M/dd/yyyy HH:mm:ss a||MM/dd/yyyy HH:mm:ss||MM/dd/yyyy HH:mm:ss a||yyyy-MM-dd||epoch_millis",
+                                   "ignore_malformed": true
+				  },
+             "archive_date":      {"type": "date",
+                                   "format" : "date_optional_time||strict_date_optional_time||yyyy-MM-dd'T'HH:mm:ss||yyyy-MM-dd HH:mm:ss||yyyy-MM-dd HH:mm:ss a||yyyy-MM-dd HH:mm:ss||M/dd/yyyy HH:mm:ss a||MM/dd/yyyy HH:mm:ss||MM/dd/yyyy HH:mm:ss a||yyyy-MM-dd||epoch_millis",  
+				   "ignore_malformed": true                                  
+				  }
+          }
+        }
+    }
+}
+```
 
 
-Let's use this to setup some stuff:
 
 
 

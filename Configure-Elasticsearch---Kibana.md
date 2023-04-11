@@ -1,12 +1,14 @@
 ### 1: Elasticsearch / Kibana
 
 ```
+|-- api
 |-- elasticsearch
 |   |-- docker-compose-dev.yml
 |   |-- docker-compose-setup-force.yml
 |   |-- docker-compose.yml
 |   |-- env-example
-|   `-- setup.txt
+|   |-- setup.txt
+|-- proxy
 ```
 
 Before starting a container, configure the .env file by copying the env-example file to .env and open in your favourite editor

@@ -93,4 +93,4 @@ es-cdn-setup-1 exited with code 0
 es-kibana       | [2023-04-11T13:19:18.289+00:00][INFO ][status] Kibana is now available
 ```
 
-Continue on [part 2](https://github.com/ProvincieZeeland/es-connector/wiki/Setup-Elasticsearch-mappings-etc.)
+Continue on [part 2](https://github.com/ProvincieZeeland/es-connector/wiki/2:-Setup-Elasticsearch-mappings-etc.)

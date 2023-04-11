@@ -42,6 +42,9 @@ MEM_LIMIT=1073741824
 COMPOSE_PROJECT_NAME=es-cdn
 ```
 
+Our Elasticsearch setup uses 2 Elastic nodes and a Kibana node plus a dedicated setup container which exits when done, original setup can be found [overhere](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html)
+
+
 You might have noticed several Docker compose files:
 
 - docker-compose-dev.yml (development with 2 nodes but only 1 network)

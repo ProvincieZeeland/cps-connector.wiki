@@ -47,14 +47,18 @@ Our Elasticsearch setup uses 2 Elastic nodes and a Kibana node plus a dedicated 
 
 You might have noticed several Docker compose files:
 
-- docker-compose-dev.yml (development with 2 nodes but only 1 network)
-- docker-compose.yml (production with 2 nodes and 2 ACC / PROD networks)
-- docker-compose-setup-force.yml (force renewal of SSL certificates within the setup)
+| Compose file  | Description |
+| ------------- | ------------- |
+| docker-compose-dev.yml | Development setup (2 nodes) with only 1 network |
+| docker-compose.yml | Production setup (2 nodes) with 2 networks |
+| docker-compose-setup-force.yml | Force renewal of both node certificates |
 
 If you need to run a compose file other then then default-compose.yml you should specify the -f param:
 ```
 docker compose -f docker-compose-dev.yml -f docker-compose-setup-force.yml up --build -d
+```
 
+```
 [+] Running 4/4
  ✔ Container es-cdn-setup-1  Created                                                                                                                                                                                                  0.1s 
  ✔ Container es-db           Created                                                                                                                                                                                                  0.2s 

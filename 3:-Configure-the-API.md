@@ -210,4 +210,18 @@ Copy the services/api/config/es-config.json-example to es-config.json and edit t
 ```
 
 ## Starting the API
+As well as with the Elasticsearch containers we have different Docker compose files (this might need some work):
+
+| Docker compose file  | Description |
+| ------------- | ------------- |
+| docker-compose-dev | Start api/hub/notifier containers in DEV mode |
+| docker-compose | Start api/hub/notifier containers in mode specified in the .env file |
+| docker-compose-prod | Start api/hub/notifier containers in PRODUCTION mode (no debugging / gunicorn as server) |
+
+The ```docker-compose-prod``` file is an addition to the ```docker-compose``` file as it overrides settings.
+
+
+
+
+
 

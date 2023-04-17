@@ -33,7 +33,7 @@ LICENSE=basic
 ES_PORT=9200
 
 # Port to expose Kibana to the host (5601 is default)
-KIBANA_PORT=<5601
+KIBANA_PORT=5601
 
 # Increase or decrease based on the available host memory (in bytes)
 MEM_LIMIT=1073741824

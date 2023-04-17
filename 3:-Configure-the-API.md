@@ -44,7 +44,7 @@ ES_INDEXNAME=
 ### Application settings
 Copy the services/api/config/es-config.json-example to es-config.json and edit the file using your favo editor.
 
-* Access to the CRUD API methods are secured using a user and it's token and are sent using the bearer authorisation header in the format: <token>:<user>. For now the tokens have no expiry, something for the next phase.
+* Access to the CRUD API methods are secured using a user and it's token and are sent using the bearer authorisation header in the format: ```<token>:<user>```. For now the tokens have no expiry, something for the next phase.
 
 ```
     "es-connector":

@@ -36,6 +36,12 @@ You should edit the conf files to suite your domain names and add certificate fi
 
 When done run: ```docker compose up --build -d```
 
+## That's it
+When all containers are running, ```docker ps``` shows the running containers:
+
+![Schermafbeelding 2023-04-17 om 11 40 07](https://user-images.githubusercontent.com/196572/232446997-6a4820a8-d69b-42d7-a0ec-1cc5c848bdd9.png)
+
+
 
 
 

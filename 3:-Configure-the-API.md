@@ -56,6 +56,7 @@ Copy the services/api/config/es-config.json-example to es-config.json and edit t
     },
 ```
 
+* After a successful create/update or delete action you might want to notify other systems about the change.
 ```
     "es-hub":
     {

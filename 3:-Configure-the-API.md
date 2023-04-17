@@ -1,5 +1,6 @@
-The next thing is the workhorse of our ES-Connector project, the API.
+The next thing is the workhorse of our ES-Connector project, the API:
 
+## Project structure
 ```
 services
 |       |-- api
@@ -21,7 +22,7 @@ services
 |       |   |   |   |-- api_token.py
 |       |   |   |   |-- decorators.py
 |       |   |   |   |-- utils.py
-|       |   |   `-- templates
+|       |   |   |-- templates
 |       |   |       |-- index.html
 |       |   `-- requirements.txt
 |       |-- hub
@@ -41,18 +42,19 @@ services
 |           |-- requirements.txt
 ```
 
+## Elasticsearch access
+As you may have noticed in the Elasticsearch docker file we use authentication to access the Elastic resources, besides a username and a password we use a SHA256 footprint which we need to get from the Elastic container. If you're exposing port 9200 outside the Docker network use can use the following command:
 
-
-
-
-
-If you're exposing port 9200 outside the Docker network you can use the following command to get the SHA256 fingerprint:
 ```
 openssl s_client -connect localhost:9200 -servername localhost -showcerts </dev/null 2>/dev/null | openssl x509 -fingerprint -sha256 -noout -in /dev/stdin
 ```
 
-Else you need to ssh into the Elasticcontainer:
+In our case we're exposing port 9200 only within the Docker network so you'll need to exec the earlier command within the container:
 ```
 docker exec -it es-db /bin/bash
 openssl s_client -connect localhost:9200 -servername localhost -showcerts </dev/null 2>/dev/null | openssl x509 -fingerprint -sha256 -noout -in /dev/stdin
 ```
+
+## API config
+The API has it's own config file; copy es-config.json-example to es-config.json and edit the using your favourite editor:
+

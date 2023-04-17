@@ -41,8 +41,4 @@ When all containers are running, ```docker ps``` shows the running containers:
 
 ![Schermafbeelding 2023-04-17 om 11 40 07](https://user-images.githubusercontent.com/196572/232446997-6a4820a8-d69b-42d7-a0ec-1cc5c848bdd9.png)
 
-
-
-
-
-
+As you can see only ports 80, 443 and 5601 are exposed on localhost. The other ports only within the Docker network.

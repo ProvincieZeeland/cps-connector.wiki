@@ -24,7 +24,7 @@ services
 |       |   |   |   |-- utils.py
 |       |   |   |-- templates
 |       |   |       |-- index.html
-|       |   `-- requirements.txt
+|       |   |-- requirements.txt
 |       |-- hub
 |       |   |-- Dockerfile
 |       |   |-- manage.py
@@ -33,8 +33,8 @@ services
 |       |   |   |-- api_notify.py
 |       |   |   |-- api_token.py
 |       |   |   |-- decorators.py
-|       |   `-- requirements.txt
-|       `-- notify_mock
+|       |   |-- requirements.txt
+|       |-- notify_mock
 |           |-- Dockerfile
 |           |-- manage.py
 |           |-- project
@@ -57,4 +57,26 @@ openssl s_client -connect localhost:9200 -servername localhost -showcerts </dev/
 
 ## API config
 The API has it's own config file; copy es-config.json-example to es-config.json and edit the using your favourite editor:
+
+```
+# User / password for accessing Elasticsearch (same as .env settings in elasticsearch repo)
+ES_USER=
+ES_PASSWORD=""
+
+# SHA256 fingerprint for additional security when accessing Elasticsearch
+ES_FINGERPRINT=""
+
+# Docker network to use (should be a network configured in the Docker compose file)
+ES_NETWORK=
+
+# Our environment (eg dev, acc or empty for production)
+ES_ENV_NAME=""
+ES_ENV=""
+
+# Sharepoint endpoint for fetching documents
+SHAREPOINT_ENDPOINT=""
+
+# Elasticsearch index (name of the mapping)
+ES_INDEXNAME=
+```
 

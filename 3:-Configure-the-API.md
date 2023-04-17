@@ -85,6 +85,7 @@ Copy the services/api/config/es-config.json-example to es-config.json and edit t
     },
 ```
 
+* De API wordt gevoed met JSON data vanuit een HTTP/POST, het onderstaande schema valideert de velden.
 ```
     "cdn_schema":
     {

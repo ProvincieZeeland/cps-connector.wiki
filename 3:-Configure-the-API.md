@@ -220,7 +220,41 @@ As well as with the Elasticsearch containers we have different Docker compose fi
 
 The ```docker-compose-prod``` file is an addition to the ```docker-compose``` file as it overrides settings.
 
+```docker compose -f docker-compose-dev.yml up --build```
 
+```
+✔ Container es-notify-mock-dev  Created                                                                                                                                                                                              0.2s 
+ ✔ Container es-hub-dev          Created                                                                                                                                                                                              0.2s 
+ ✔ Container es-api-dev          Created                                                                                                                                                                                              0.2s 
+Attaching to es-api-dev, es-hub-dev, es-notify-mock-dev
+es-notify-mock-dev  |  * Serving Flask app 'project/__init__.py'
+es-notify-mock-dev  |  * Debug mode: on
+es-notify-mock-dev  | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+es-notify-mock-dev  |  * Running on all addresses (0.0.0.0)
+es-notify-mock-dev  |  * Running on http://127.0.0.1:5002
+es-notify-mock-dev  |  * Running on http://172.18.0.2:5002
+es-notify-mock-dev  | Press CTRL+C to quit
+es-notify-mock-dev  |  * Restarting with stat
+es-hub-dev          |  * Serving Flask app 'project/__init__.py'
+es-hub-dev          |  * Debug mode: on
+es-hub-dev          | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+es-hub-dev          |  * Running on all addresses (0.0.0.0)
+es-hub-dev          |  * Running on http://127.0.0.1:5001
+es-hub-dev          |  * Running on http://172.18.0.4:5001
+es-hub-dev          | Press CTRL+C to quit
+es-hub-dev          |  * Restarting with stat
+es-notify-mock-dev  |  * Debugger is active!
+es-hub-dev          |  * Debugger is active!
+es-api-dev          |  * Serving Flask app 'project/__init__.py'
+es-api-dev          |  * Debug mode: on
+es-api-dev          | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+es-api-dev          |  * Running on all addresses (0.0.0.0)
+es-api-dev          |  * Running on http://127.0.0.1:5000
+es-api-dev          |  * Running on http://172.18.0.3:5000
+es-api-dev          | Press CTRL+C to quit
+es-api-dev          |  * Restarting with stat
+es-api-dev          |  * Debugger is active!
+```
 
 
 

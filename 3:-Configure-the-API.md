@@ -1,4 +1,4 @@
-The next thing is the workhorse of out ES-Connector, the API.
+The next thing is the workhorse of our ES-Connector project, the API.
 
 If you're exposing port 9200 outside the Docker network you can use the following command to get the SHA256 fingerprint:
 ```

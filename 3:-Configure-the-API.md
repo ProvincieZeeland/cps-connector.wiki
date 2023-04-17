@@ -41,5 +41,8 @@ SHAREPOINT_ENDPOINT=""
 ES_INDEXNAME=
 ```
 
+### Application settings
+In the 
+
 ## Starting the API
 

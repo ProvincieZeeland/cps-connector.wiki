@@ -45,7 +45,6 @@ ES_INDEXNAME=
 Copy the services/api/config/es-config.json-example to es-config.json and edit the file using your favo editor.
 
 ```
-{
     "es-connector":
     {
         "tokens":
@@ -53,7 +52,9 @@ Copy the services/api/config/es-config.json-example to es-config.json and edit t
             "demo-user" : "demo-token",
         }
     },
+```
 
+```
     "es-hub":
     {
         "subscribers":
@@ -79,7 +80,9 @@ Copy the services/api/config/es-config.json-example to es-config.json and edit t
 
         }
     },
+```
 
+```
     "cdn_schema":
     {
         "$schema"       : "https://json-schema.org/draft/2020-12/schema",

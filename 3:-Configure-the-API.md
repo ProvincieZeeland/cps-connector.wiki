@@ -224,8 +224,8 @@ The ```docker-compose-prod``` file is an addition to the ```docker-compose``` fi
 
 ```
 ✔ Container es-notify-mock-dev  Created                                                                                                                                                                                              0.2s 
- ✔ Container es-hub-dev          Created                                                                                                                                                                                              0.2s 
- ✔ Container es-api-dev          Created                                                                                                                                                                                              0.2s 
+✔ Container es-hub-dev          Created                                                                                                                                                                                              0.2s 
+✔ Container es-api-dev          Created                                                                                                                                                                                              0.2s 
 
 Attaching to es-api-dev, es-hub-dev, es-notify-mock-dev
 

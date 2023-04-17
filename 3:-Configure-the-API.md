@@ -80,3 +80,5 @@ SHAREPOINT_ENDPOINT=""
 ES_INDEXNAME=
 ```
 
+## Starting the API
+

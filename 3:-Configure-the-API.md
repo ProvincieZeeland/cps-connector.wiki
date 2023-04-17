@@ -56,7 +56,7 @@ Copy the services/api/config/es-config.json-example to es-config.json and edit t
     },
 ```
 
-* After a successful create/update or delete action you might want to notify other systems about the change.
+* After a successful create/update or delete action you might want to notify other systems about the change. In deze fase 1 / POC worden alleen de geconfigureerde url's aangeroepen met als params ```<action>/<objectid>```.
 ```
     "es-hub":
     {

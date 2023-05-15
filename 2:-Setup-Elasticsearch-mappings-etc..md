@@ -222,5 +222,21 @@ PUT cdn_zeeland_acc_v2/_settings
 POST cdn_zeeland_acc_v2/_open
 ```
 
+**Transactions**
+To track changes etc, an additional mapping was added (remember the name of the mapping, you'll need it in the API config):
 
+```
+PUT cdn_zeeland_acc_transactions
 
+PUT cdn_zeeland_acc_transactions/_mappings
+{
+  "properties":
+  {
+    "object_id"          : {"type" : "text"},
+    "transaction_stamp"  : {"type" : "date", "format" : "epoch_millis"},
+    "action_requested"   : {"type" : "text"},
+    "http_response_code" : {"type": "integer"},
+    "transaction_data"   : {"type" : "object", "enabled" :false}
+  }
+}
+```

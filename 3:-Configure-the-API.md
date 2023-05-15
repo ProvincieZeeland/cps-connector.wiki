@@ -39,6 +39,12 @@ SHAREPOINT_ENDPOINT=""
 
 # Elasticsearch index (name of the mapping)
 ES_INDEXNAME=
+
+# Elasticsearch transaction index
+ES_TRANSACTION_INDEXNAME=""
+
+# Should we return the full JSON response 
+ES_FULL_JSON_RESPONSE=1
 ```
 
 ### Application settings

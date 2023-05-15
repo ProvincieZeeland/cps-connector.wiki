@@ -69,7 +69,8 @@ _**get /_cluster/health**_ shows the health of our cluster :-)
 
 Elasticsearch is not like SOLR depending on static mappings but for this proof of concept we configured a static mapping (which will change for sure):
 
-**Note, this is the old 0.1 mapping. See below for v0.2**
+## 0.1
+Note, this is the old 0.1 mapping. See below for v0.2**
 ```
 PUT cdn_zeeland_acc
 {
@@ -138,7 +139,7 @@ PUT cdn_zeeland_acc/_mappings
     }
 }
 ```
-**0.2**
+## 0.2
 ```
 PUT cdn_zeeland_acc_v2
 PUT cdn_zeeland_acc_v2/_mappings
@@ -222,7 +223,7 @@ PUT cdn_zeeland_acc_v2/_settings
 POST cdn_zeeland_acc_v2/_open
 ```
 
-**Transactions**
+## Transactions
 
 To track changes etc, an additional mapping was added (remember the name of the mapping, you'll need it in the API config):
 
@@ -238,6 +239,89 @@ PUT cdn_zeeland_acc_transactions/_mappings
     "action_requested"   : {"type" : "text"},
     "http_response_code" : {"type": "integer"},
     "transaction_data"   : {"type" : "object", "enabled" :false}
+  }
+}
+```
+
+## Snapshots (backup)
+The only reliable way to backup your Elastic data is using snapshots.
+
+1] Set a path in the .env file to use for saving the snapshot files
+```
+SNAPSHOT_PATH="/data/elastic/shapshots/"
+```
+
+2] Add volume and configure environment in the docker compose file (for each data node)
+```
+volumes:
+      - ${SNAPSHOT_PATH}:/usr/share/elasticsearch/snapshots
+
+environment:
+      - path.repo="/usr/share/elasticsearch/snapshots"
+```
+
+3] Restart the Elastic nodes and check path.repo setting using the Kibana dev console.
+```
+GET _nodes/?pretty
+{
+  "path": 
+   {
+     "logs": "/usr/share/elasticsearch/logs",
+     "home": "/usr/share/elasticsearch",
+     "repo": ["/usr/share/elasticsearch/snapshots"]  
+   }
+}
+```
+
+4] Register a snapshot using the path.repo value
+```
+PUT _snapshot/cdn_acc
+{
+  "type": "fs",
+  "settings": 
+  {
+    "location": "/usr/share/elasticsearch/snapshots",
+    "compress": true,
+    "chunk_size": "10m"
+  }
+}
+
+{
+  "acknowledged": true
+}
+```
+
+5] Manually create a snapshot for testing
+```
+PUT _snapshot/cdn_acc/20230512-2
+{
+  "indices": "cdn_zeeland_acc_v2",
+  "ignore_unavailable": "true",
+  "include_global_state": false,
+  "partial": true
+}
+```
+
+6] Request status 
+```
+GET _snapshot/cdn_acc/20230512-2/_status
+```
+
+7] Set automatic creation of a snapshot using SLM (Snapshot Lifecycle Management)
+```
+PUT _slm/policy/nightly-snapshots
+{
+  "schedule": "0 30 1 * * ?",       
+  "name": "<nightly-snap-{now/d}>", 
+  "repository": "cdn_acc",    
+  "config": {
+    "indices": "*",                 
+    "include_global_state": true    
+  },
+  "retention": {                    
+    "expire_after": "7d",
+    "min_count": 5,
+    "max_count": 50
   }
 }
 ```

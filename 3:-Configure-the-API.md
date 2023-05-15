@@ -66,7 +66,7 @@ The 0.1 version copied the file within the container, the 0.2 version uses a loc
     },
 ```
 
-* After a successful create/update or delete action you might want to notify other systems about the change. In deze fase 1 / POC worden alleen de geconfigureerde url's aangeroepen met als params ```<action>/<objectid>```.
+* After a successful create/update or delete action you might want to notify other systems about the change. For now we only call the notification endpoints with params: ```<action>/<objectid>```.
 ```
     "es-hub":
     {

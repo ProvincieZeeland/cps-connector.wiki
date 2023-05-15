@@ -49,6 +49,10 @@ ES_FULL_JSON_RESPONSE=1
 
 ### Application settings
 Copy the services/api/config/es-config.json-example to es-config.json and edit the file using your favo editor.
+The 0.1 version copied the file within the container, the 0.2 version uses a locally mapped path within the container:
+```
+./services/api-write/config:/data/config
+```
 
 * Access to the CRUD API methods are secured using a user and it's token and are sent using the bearer authorisation header in the format: ```<token>:<user>```. For now the tokens have no expiry, something for the next phase.
 
@@ -91,7 +95,7 @@ Copy the services/api/config/es-config.json-example to es-config.json and edit t
     },
 ```
 
-* De API wordt gevoed met JSON data vanuit een HTTP/POST, het onderstaande schema valideert de velden.
+* De API uses ported JSON data, the following schema is used to validate the JSON data.
 ```
     "cdn_schema":
     {

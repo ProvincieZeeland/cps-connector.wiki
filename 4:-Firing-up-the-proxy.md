@@ -1,44 +1,65 @@
-To use https for the transport on the local (development) environment as well as on the acceptance / production environment we use 2 proxy flavours:
+The 0.1 release used CADDY for local development, as of v0.2 we'll use NGINX for all environments.
 
-## Local development
-For local development with minimal requirements to security etc I decided to use [Caddy](https://caddyserver.com/). It even manages the self-signed certificates using LetsEncrypt but I decided to create my own (ran on OSX but should work on Ubuntu as well):
+```
+|-- certs-available
+|   |-- dhparam.pem
+|   |-- local.cert.pem
+|   |-- local.key.pem
+|-- certs-enabled
+|-- nginx.conf
+|-- nginxconfig.io
+|   |-- general.conf
+|   |-- proxy.conf
+|   |-- security.conf
+|-- sites-available
+|   |-- es-connector.local.conf
+|-- sites-enabled
+```
 
+The github repo has the complete setup for local development using the es-connector.local domain including an self-signed certificate. If you want to use another domain, just copy the es-connector.local.conf to a new file and make the modifications. 
+
+Creating your own local-dev certificate can be done using mkcert (OSX, Linux):
 ```
 mkcert -install
 mkdir -p certs
 mkcert -cert-file certs/local.cert.pem -key-file certs/local.key.pem es-connector.local
 ```
 
-The caddyfile should work out of the box:
+Remember to copy the needed files from the ```certs-available/sites-available``` to ```certs-enabled/sites-enabled directories```.
+
+**Logs**
+
+To use logrotation on the nginx logs we created a directory (/var/log/nginx) on the host system and mapped that using the docker compose file. That way the logs are easier accessible.
+```
+volumes:
+      - /var/log/nginx/:/var/log/nginx  
+```
+
+Added logrotation config:
+
+Use your favo editor to create: /etc/logrotate.d/nginx.logrotate
 
 ```
-(ssl_certs) {
-	tls "/data/certs/local.cert.pem" "/data/certs/local.key.pem"
+/var/log/nginx/*log {
+    daily
+    rotate 30
+    missingok
+    notifempty
+    sharedscripts
+    compress
+    delaycompress
+    postrotate
+        docker kill -s USR1 nginx >/dev/null 2>&1
+    endscript
 }
-
-es-connector.local {
-	import ssl_certs
-	reverse_proxy es-api-dev:5000
-}
-
-:80 {
-	respond /heartbeat 200
-}
-
 ```
+**Note:** the ```docker kill -s USR1 nginx >/dev/null 2>&1``` doesn't kill the nginx proces but forces a reload of the logs.
 
 Just run ```docker compose up --build -d```
-
-## Acceptance / Production environment
-For the more serious environment I choose nginx as proxy but using a custom build to enable an optional module (just look at the Docker file). Used Digital Ocean's [nginxconfig.io](https://www.digitalocean.com/community/tools/nginx) for basic configuration.
-
-Create a cert map for your SSL certificates and the Diffie Hellmann (dhparam.pem) file and a sites-enabled directory for your sites / vhosts.
-
-When done run: ```docker compose up --build -d```
 
 ## That's it
 When all containers are running, ```docker ps``` shows the running containers:
 
-![Schermafbeelding 2023-04-17 om 11 40 07](https://user-images.githubusercontent.com/196572/232446997-6a4820a8-d69b-42d7-a0ec-1cc5c848bdd9.png)
+![image](https://github.com/ProvincieZeeland/es-connector/assets/196572/14fca945-f8e4-47af-905f-04ffeebdefe2)
 
-As you can see only ports 80, 443 and 5601 (Kibana) are exposed on localhost. The other ports only within the Docker network.
+As you can see only ports 443 and 5601 (Kibana) are exposed on localhost. The other ports only within the Docker network.

@@ -223,6 +223,7 @@ POST cdn_zeeland_acc_v2/_open
 ```
 
 **Transactions**
+
 To track changes etc, an additional mapping was added (remember the name of the mapping, you'll need it in the API config):
 
 ```
